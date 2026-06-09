@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;1,200&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6VJDM3JC3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P6VJDM3JC3');
+  </script>
+
+  <title>Emily Wing</title>
+  <meta name="description" content="Artist &amp; Experience Designer based in Los Angeles, California">
+  <meta name="keywords" content="los angeles emily wing product manager tappan nft">
+
+  <!-- Favicons (from your generated package; paths assume root hosting) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#765300">
+  <meta name="msapplication-TileColor" content="#FBF4FF">
+  <meta name="theme-color" content="#FBF4FF">
+
+<style>
+  :root{
+    /* one knob for the wave's rhythm */
+    --wave-period: 10s;
+
+    /* your brand palette */
+    --paper:     #FBF4FF;   /* lavender */
+    --ink:       #765300;   /* gold/brown */
+    --ink-soft:  #7e5e10;
+    --accent:    #765300;
+
+    /* muted-at-rest color field; the wave re-saturates these as it passes */
+    --c-lilac:   rgba(176, 156, 214, .42);
+    --c-gold:    rgba(198, 158,  84, .30);
+    --c-rose:    rgba(214, 174, 206, .34);
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html, body{ min-height: 100%; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans Pro', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 200;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.75rem, 6vw, 6rem);
+    overflow-x: hidden;
+  }
+
+  /* soft color field behind everything (muted at rest) */
+  body::before{
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    background:
+      radial-gradient(48vw 48vw at 16% 20%, var(--c-lilac), transparent 62%),
+      radial-gradient(52vw 52vw at 86% 26%, var(--c-gold),  transparent 60%),
+      radial-gradient(54vw 54vw at 50% 92%, var(--c-rose),  transparent 64%),
+      var(--paper);
+    filter: saturate(.8);   /* desaturated baseline so the wave has somewhere to go */
+  }
+
+  /* the saturation wave: a masked band sweeps the viewport, and
+     backdrop-filter re-saturates only where the band currently is */
+  .wave{
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    backdrop-filter: saturate(1.9) brightness(1.03) contrast(1.015);
+    -webkit-backdrop-filter: saturate(1.9) brightness(1.03) contrast(1.015);
+    background: linear-gradient(118deg, transparent 42%, rgba(255,253,250,.05) 50%, transparent 58%);
+
+    --band: linear-gradient(118deg,
+              transparent 38%,
+              rgba(0,0,0,.55) 47%,
+              rgba(0,0,0,.92) 50%,
+              rgba(0,0,0,.55) 53%,
+              transparent 62%);
+    -webkit-mask: var(--band);
+            mask: var(--band);
+    -webkit-mask-size: 230% 230%;
+            mask-size: 230% 230%;
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+
+    animation: roll var(--wave-period) cubic-bezier(.5,0,.5,1) infinite;
+  }
+  @keyframes roll{
+    0%   { -webkit-mask-position: 132% 132%; mask-position: 132% 132%; }
+    100% { -webkit-mask-position: -32% -32%; mask-position: -32% -32%; }
+  }
+
+  /* content */
+  main{ width: 100%; max-width: 46rem; position: relative; z-index: 1; }
+
+  h1{
+    font-weight: 300;
+    font-size: clamp(2rem, 11vw, 6.25rem);
+    line-height: .95;
+    letter-spacing: -.015em;
+    background: linear-gradient(104deg, #7a5a12 0%, #9c6f33 40%, #9a82b8 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  h2{
+    margin-top: .9rem;
+    font-weight: 300;
+    font-size: clamp(.78rem, 2.4vw, 1rem);
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  article{
+    margin-top: clamp(2.25rem, 6vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.05rem, 3vw, 1.6rem);
+  }
+
+  article p{
+    font-weight: 200;
+    font-size: clamp(1.05rem, 2.4vw, 1.32rem);
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 38rem;
+  }
+
+  /* honoring your original white-panel treatment, softened */
+  .slide-center{
+    text-align: center;
+    margin-inline: auto;
+    background: rgba(255,255,255,.6);
+    padding: .55em 1.1em;
+    border-radius: 5px;
+  }
+  .slide-right{ text-align: right; margin-left: auto; }
+
+  .contact-link{
+    margin-top: clamp(2.5rem, 7vw, 4rem);
+    text-align: right;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    letter-spacing: .04em;
+  }
+  .contact-link a{
+    display: inline-block;
+    background: rgba(255,255,255,.6);
+    padding: .35em .9em;
+    border-radius: 5px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity .35s ease, letter-spacing .35s ease;
+  }
+  .contact-link a:hover{ opacity: .65; letter-spacing: .1em; }
+
+  /* staggered entrance (echoes your slide-* cues) */
+  .reveal{ opacity: 0; transform: translateY(14px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  h1.reveal{ animation-delay: .05s; }
+  h2.reveal{ animation-delay: .18s; }
+  article p:nth-child(1){ animation-delay: .34s; }
+  article p:nth-child(2){ animation-delay: .46s; }
+  article p:nth-child(3){ animation-delay: .58s; }
+  article p:nth-child(4){ animation-delay: .70s; }
+  article p:nth-child(5){ animation-delay: .82s; }
+  .contact-link.reveal{ animation-delay: .98s; }
+  @keyframes rise{ to{ opacity: 1; transform: none; } }
+
+  /* respect reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .wave{ animation: none; opacity: 0; }
+    body::before{ filter: none; }
+    .reveal{ opacity: 1; transform: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wave" aria-hidden="true"></div>
+
+  <main>
+    <h1 class="reveal">Emily Wing</h1>
+    <h2 class="reveal">Art | Design | Technology</h2>
+
+    <article>
+      <p class="reveal">Emily Wing is a Los Angeles-based artist & digital experience creator</p>
+      <p class="reveal">Her work explores a variety of disciplines, including: painting, performance, interactive media, design, performance, textiles &amp; sculpture</p>
+      <p class="reveal slide-center">Select exhibition venues include The Main Museum (Los Angeles), DEN Contemporary at The Pacific Design Center (Group Show), and Los Angeles Center For Digital Art (LACDA)</p>
+      <p class="reveal slide-right">Her current focus is on the relationship between language and imagery as considered through digital interfaces, collective memories, and memory surrogates</p>
+      <p class="reveal slide-right">Years working and consulting in UX, product design, product management, data science, blockchain (smart contracts), Machine Learning (NLP), graphic design &amp; software development</p>
+    </article>
+
+    <p class="contact-link reveal"><a href="https://www.linkedin.com/in/iamemilywing/" target="_blank" rel="noopener" aria-label="link to LinkedIn">contact here</a></p>
+  </main>
+
+</body>
+</html>
